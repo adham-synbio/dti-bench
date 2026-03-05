@@ -1,0 +1,46 @@
+# configs/benchmark.yaml
+# DTI-Bench — experiment configuration
+
+# ── Datasets ──────────────────────────────────────────────────────────────────
+# Available: DAVIS, KIBA, BindingDB_Kd
+datasets:
+  - DAVIS
+  - KIBA
+
+# ── Models to benchmark ───────────────────────────────────────────────────────
+# Available: morgan_mlp, cnn, transformer_cnn, rf (random forest), xgb
+models:
+  - morgan_mlp
+  - cnn
+  - transformer_cnn
+  - rf
+
+# ── Split settings ────────────────────────────────────────────────────────────
+split:
+  method: "random"        # random | cold_drug | cold_target
+  seed: 42
+  frac_train: 0.7
+  frac_val:   0.1
+  frac_test:  0.2
+
+# ── Training ──────────────────────────────────────────────────────────────────
+training:
+  epochs: 50
+  batch_size: 256
+  learning_rate: 1.0e-4
+  weight_decay:  1.0e-5
+  early_stopping_patience: 10
+  num_workers: 0
+
+# ── Features ──────────────────────────────────────────────────────────────────
+features:
+  drug_encoder:   "morgan"    # morgan | daylight | pubchem
+  morgan_radius:  2
+  morgan_bits:    1024
+  target_encoder: "aac"       # aac (amino acid composition) | ctd | conjoint_triad
+
+# ── Output ────────────────────────────────────────────────────────────────────
+output:
+  results_dir: "results"
+  save_models: true
+  models_dir:  "results/models"
